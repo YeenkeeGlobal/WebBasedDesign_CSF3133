@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CGPA Calculator</title>
+</head>
+<body>
+
+<h1>CGPA Calculator</h1>
+
+<p>Student Name: <input type="text" id="studentName" placeholder="Enter your name"></p>
+
+<button onclick="calculateCGPA()">Calculate CGPA</button>
+
+<div id="result"></div>
+
+<script>
+var courses = [
+  { name: "Programming", credit: 3, point: 4.0 },
+  { name: "Database", credit: 3, point: 3.5 },
+  { name: "Networking", credit: 3, point: 3.0 },
+  { name: "Web Design", credit: 3, point: 3.5 },
+  { name: "Mathematics", credit: 3, point: 3.5 }
+];
+
+function calculateCGPA() {
+  var name = document.getElementById("studentName").value;
+  var totalCredit = 0;
+  var totalPoints = 0;
+
+  for (var i = 0; i < courses.length; i++) {
+    totalCredit = totalCredit + courses[i].credit;
+    totalPoints = totalPoints + courses[i].credit * courses[i].point;
+  }
+
+  var cgpa = totalPoints / totalCredit;
+  var status = "";
+
+  if (cgpa >= 3.67) {
+    status = "Excellent";
+  } else if (cgpa >= 3.0) {
+    status = "Good";
+  } else if (cgpa >= 2.0) {
+    status = "Satisfactory";
+  } else {
+    status = "Probation";
+  }
+
+  document.getElementById("result").innerHTML =
+    "Student Name: " + name + "<br>" +
+    "Total Credit Hours: " + totalCredit + "<br>" +
+    "Total Grade Points: " + totalPoints.toFixed(2) + "<br>" +
+    "CGPA: " + cgpa.toFixed(2) + "<br>" +
+    "Academic Status: " + status;
+
+  setTimeout(askAgain, 500);
+}
+
+function askAgain() {
+  var again = confirm("Do you want to calculate again?");
+
+  if (again == true) {
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("studentName").value = "";
+  }
+}
+</script>
+
+</body>
+</html>
